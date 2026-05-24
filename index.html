@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>WebGL Phong Lighting</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #1a1a1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: monospace;
+      color: #ccc;
+    }
+
+    canvas {
+      display: block;
+      border: 1px solid #333;
+    }
+
+    #controls {
+      width: 700px;
+      background: #111;
+      padding: 10px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 20px;
+      font-size: 12px;
+    }
+
+    .section-title {
+      grid-column: 1 / -1;
+      color: #e04020;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid #333;
+      padding-bottom: 3px;
+      margin-top: 8px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .row label {
+      width: 130px;
+      color: #aaa;
+      flex-shrink: 0;
+    }
+
+    .row input[type=range] {
+      flex: 1;
+      height: 4px;
+      accent-color: #e04020;
+    }
+
+    .row span {
+      width: 36px;
+      text-align: right;
+      color: #ddd;
+    }
+
+    .btns {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    button {
+      background: #222;
+      border: 1px solid #444;
+      color: #ccc;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-family: monospace;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    button.on {
+      border-color: #e04020;
+      color: #e04020;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="c" width="700" height="500"></canvas>
+
+  <div id="controls">
+
+    <div class="section-title">Scene — Lighting &amp; Camera</div>
+
+    <div class="row">
+      <label>Light X angle</label>
+      <input type="range" id="lx" min="0" max="360" value="45" step="1">
+      <span id="lxv">45°</span>
+    </div>
+    <div class="row">
+      <label>Light Y height</label>
+      <input type="range" id="ly" min="-5" max="5" value="3" step="0.1">
+      <span id="lyv">3.00</span>
+    </div>
+    <div class="row">
+      <label>Light radius</label>
+      <input type="range" id="lr" min="1" max="10" value="5" step="0.1">
+      <span id="lrv">5.00</span>
+    </div>
+    <div class="row">
+      <label>Camera angle</label>
+      <input type="range" id="cam" min="0" max="360" value="30" step="1">
+      <span id="camv">30°</span>
+    </div>
+    <div class="row">
+      <label>Camera height</label>
+      <input type="range" id="camh" min="1" max="15" value="6" step="0.1">
+      <span id="camhv">6.00</span>
+    </div>
+    <div class="row">
+      <label>Spot angle</label>
+      <input type="range" id="spotang" min="5" max="60" value="25" step="1">
+      <span id="spotangv">25°</span>
+    </div>
+    <div class="row">
+      <label>Light R</label>
+      <input type="range" id="lr2" min="0" max="1" value="1" step="0.01">
+      <span id="lr2v">1.00</span>
+    </div>
+    <div class="row">
+      <label>Light G</label>
+      <input type="range" id="lg" min="0" max="1" value="0.85" step="0.01">
+      <span id="lgv">0.85</span>
+    </div>
+    <div class="row">
+      <label>Light B</label>
+      <input type="range" id="lb" min="0" max="1" value="0.7" step="0.01">
+      <span id="lbv">0.70</span>
+    </div>
+    <div class="row">
+      <label>Animate speed</label>
+      <input type="range" id="spd" min="0" max="3" value="0.5" step="0.01">
+      <span id="spdv">0.50</span>
+    </div>
+    <div class="btns">
+      <button id="btnLight"   class="on">Point Light ON</button>
+      <button id="btnSpot"    class="on">Spot Light ON</button>
+      <button id="btnNorm"         >Normal Vis OFF</button>
+      <button id="btnAnimate" class="on">Animate ON</button>
+    </div>
+
+  </div>
+
+  <script src="src/math.js"></script>
+  <script src="src/shaders.js"></script>
+  <script src="src/geometry.js"></script>
+  <script src="src/controls.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/main.js"></script>
+
+</body>
+</html>
